@@ -69,6 +69,7 @@ export type ComponentPayload = {
 //  - Browser: the CMS proxy, which adds CORS and forwards to the same endpoint.
 
 function resolveModelUrl(slug: string): string {
+  if (process.env.NEXT_PUBLIC_PUBLISHED_BASE_URL) return `${process.env.NEXT_PUBLIC_PUBLISHED_BASE_URL}/${slug}.model.json`;
   if (typeof window === 'undefined') {
     const base = process.env.CMS_INTERNAL_URL ?? process.env.NEXT_PUBLIC_CMS_BASE_URL ?? '';
     return `${base}/content/static/${slug}.model.json`;
