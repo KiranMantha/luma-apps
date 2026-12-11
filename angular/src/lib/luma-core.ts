@@ -141,9 +141,10 @@ export function notifyAddComponent(zoneId: string, afterIndex: number | null): v
 // ── Page data fetching ────────────────────────────────────────────────────────
 
 const CMS_BASE_URL = environment.cmBaseUrl;
+const PUBLISHED_BASE_URL = environment.publishedBaseUrl;
 
 export async function fetchPageBySlug(slug: string): Promise<PageModel> {
-  const res = await fetch(`${CMS_BASE_URL}/pages/${slug}.model.json`);
+  const res = await fetch(PUBLISHED_BASE_URL ? `${PUBLISHED_BASE_URL}/${slug}.model.json` : `${CMS_BASE_URL}/pages/${slug}.model.json`);
   if (!res.ok) throw new Error(`Failed to fetch page: ${res.statusText}`);
   return res.json();
 }
